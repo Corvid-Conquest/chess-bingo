@@ -1,10 +1,10 @@
 # Third-party parts in Chess Bingo
 
-This lists the work by other people in `ChessBingo-v18.apk`, `ChessBingo-v18.ipa` and on the website. It doesn't set out a licence for Chess Bingo itself.
+This lists the work by other people in `ChessBingo-v18.apk`, `ChessBingo-v18.ipa`, the browser version and on the website. It doesn't set out a licence for Chess Bingo itself.
 
 ## In the app
 
-Both apps contain the same files. The paths below are for Android. On iPhone, `assets/` is `web/`.
+Both apps and the browser version contain the same files. The paths below are for Android. In the iPhone app, `assets/` is `web/`. In the browser version, it is `play/`.
 
 ### Stockfish.js 17.1
 

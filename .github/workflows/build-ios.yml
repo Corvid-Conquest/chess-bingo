@@ -2,7 +2,7 @@ name: Build iPhone app
 on:
   workflow_dispatch:
   push:
-    paths: ['ios/**', '.github/workflows/build-ios.yml']
+    paths: ['ios/**', 'play/**', '.github/workflows/build-ios.yml']
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Check that play/ was rebuilt from ios/web/
+        run: python3 play/build.py && git status --porcelain play && test -z "$(git status --porcelain play)"
       - run: sh ios/check-simulator.sh
+      - run: sh play/check-safari.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
