@@ -1,0 +1,30 @@
+name: Build iPhone app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios/**', '.github/workflows/build-ios.yml']
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessBingo-ipa
+          path: ios/ChessBingo.ipa
+          if-no-files-found: error
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ios/check-simulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-screenshots
+          path: ios/build/check/*.png
