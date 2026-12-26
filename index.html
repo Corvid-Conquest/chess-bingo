@@ -116,7 +116,7 @@ figcaption{font-size:15px;margin:16px auto 0;max-width:300px}figure{margin:0}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;margin:0}dt,dd{margin:0;padding:12px 0;border-top:1px solid #fff3}dt{font-weight:800}
 code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 ol{margin:22px 0 0;padding-left:1.3em}li{padding-left:6px}ol li+li{margin-top:8px}
-.apps{align-items:start;margin:36px 0 44px}.apps h3{font-size:28px}.apps h3+p{margin-top:6px}.apps .btn{margin-top:20px}.sum{margin-top:20px}.sum b{display:block}
+.apps{align-items:start;margin:36px 0 44px}.apps h3{font-size:28px}.apps h3+p{margin-top:6px}.apps .btn{margin-top:20px}.sum{margin-top:20px}.sum b{display:block}details{margin-top:24px;border-top:1px solid #fff3;padding-top:16px}summary{font-weight:800;cursor:pointer}details>p{margin-top:12px}
 .note{margin-top:24px;padding:14px 18px;border-radius:10px;background:#0003;font-weight:600}
 footer{background:var(--z);padding:36px max(5vw,16px) 48px;font-size:15px}
 footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}footer p+p{margin-top:8px}
@@ -232,20 +232,25 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24
 
 <section class="band mid" id="get"><div class="in">
  <h2>Get Chess Bingo</h2>
- <p class="lead">Version 18 is the same game on Android and iPhone. On both, you install the file yourself.</p>
+ <p class="lead">Version 18 is the same game on both. Android installs from a file, and iPhone plays in Safari.</p>
  <div class="split apps">
   <div><h3>Android</h3><p>Android 6.0 or later, 5.9 MB</p>
    <a class="btn red" href="ChessBingo-v18.apk" download>Download for Android</a>
    <ol><li>Download the file on your phone.</li><li>Open it. If Android asks, allow your browser to install apps.</li><li>Tap Install, then open Chess Bingo.</li></ol>
    <p class="sum"><b>SHA-256</b> <code>b0394b1fafeb5af9a7d9fa8cb72edd2d47463683efcfd8eb6dad1a805b72d9ac</code></p></div>
-  <div><h3>iPhone</h3><p>iOS 15 or later, 5.9 MB. You’ll need a Mac or Windows PC.</p>
-   <a class="btn red" href="ChessBingo-v18.ipa" download>Download for iPhone</a>
-   <ol><li>On your computer, download the file and install <a href="https://sideloadly.io/">Sideloadly</a>.</li><li>Connect your iPhone, drop the file into Sideloadly and sign in with your Apple Account.</li><li>On iOS 16 or later, turn on Developer Mode in Settings, under Privacy &amp; Security.</li><li>If iPhone says the developer isn’t trusted, open Settings, General, VPN &amp; Device Management, tap your account and trust it.</li></ol>
-   <p class="note">With a free Apple Account, Apple lets the app open for 7 days. After that, install it again the same way.</p>
-   <p class="sum"><b>SHA-256</b> <code>d49ea9ceb67335dde875691205f882237db8387be12920dcd15d74a44128129a</code></p></div>
+  <div><h3>iPhone</h3><p>iOS 16.4 or later. It plays in Safari, with nothing to install.</p>
+   <a class="btn red" href="play/">Play in Safari</a>
+   <ol><li>Open the game in Safari.</li><li>Tap the ⋯ button, then Share, then Add to Home Screen. On older versions of iOS, Share is already on the toolbar.</li><li>If you see Open as Web App, leave it on. Tap Add.</li><li>Open Chess Bingo from your Home Screen.</li></ol>
+   <p class="note">Add it before you start playing. The Home Screen version keeps its own games, and Safari can delete games saved in the browser after 7 days without use.</p>
+   <details><summary>Or install the app file from a computer</summary>
+    <p>iOS 15 or later, 5.9 MB. Stockfish needs iOS 16.4. You’ll need a Mac or Windows PC.</p>
+    <ol><li>On your computer, download the file and install <a href="https://sideloadly.io/">Sideloadly</a>.</li><li>Connect your iPhone, drop the file into Sideloadly and sign in with your Apple Account.</li><li>On iOS 16 or later, turn on Developer Mode in Settings, under Privacy &amp; Security.</li><li>If iPhone says the developer isn’t trusted, open Settings, General, VPN &amp; Device Management, tap your account and trust it.</li></ol>
+    <p>With a free Apple Account, Apple lets the app open for 7 days. After that, install it again the same way.</p>
+    <a class="btn quiet" href="ChessBingo-v18.ipa" download>Download for iPhone</a>
+    <p class="sum"><b>SHA-256</b> <code>d49ea9ceb67335dde875691205f882237db8387be12920dcd15d74a44128129a</code></p></details></div>
  </div>
  <dl><dt>Your data</dt><dd>Version 18 has no accounts, ads or analytics. Games are saved on your phone.</dd>
-  <dt>Online play</dt><dd>The app goes online only when you create or join a game. Moves then pass through a public relay, broker.emqx.io, where others could see them. No names are sent.</dd>
+  <dt>Online play</dt><dd>Once it’s on your phone, the game goes online only when you create or join an online game. Moves then pass through a public relay, broker.emqx.io, where others could see them. No names are sent.</dd>
   <dt>Permissions</dt><dd>On Android, the app asks for internet, for online games, and vibration, for moves.</dd></dl>
 </div></section>
 </main>

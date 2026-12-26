@@ -25,7 +25,7 @@
     if (!navigator.vibrate) document.getElementById('vib').parentNode.style.display = 'none';
     // navigator.standalone exists only in Safari on iPhone and iPad
     var menu = document.querySelector('#home .menu');
-    if ('standalone' in navigator && !home) add(menu.parentNode, menu, 'p', 'keep', 'To keep your games, tap Share, then Add to Home Screen, before you start.');
+    if ('standalone' in navigator && !home) add(menu.parentNode, menu, 'p', 'keep', 'To keep your games, add this to your Home Screen before you start. Tap ⋯ or Share, then Add to Home Screen.');
   });
 
   if ('serviceWorker' in navigator) window.addEventListener('load', function () {

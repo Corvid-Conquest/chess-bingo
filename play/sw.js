@@ -1,5 +1,5 @@
 // Keeps the game working without a connection. build.py writes sw.js from sw.template.js.
-const VERSION = 'chess-bingo-78819318b458', ENGINE = 'chess-bingo-engine';
+const VERSION = 'chess-bingo-51ec19f01e12', ENGINE = 'chess-bingo-engine';
 const FILES = ["anim.js", "be.js", "bg.js", "icon.png", "index.html", "intro.js", "manifest.webmanifest", "mqtt.min.js", "p/cburnett/bB.svg", "p/cburnett/bK.svg", "p/cburnett/bN.svg", "p/cburnett/bP.svg", "p/cburnett/bQ.svg", "p/cburnett/bR.svg", "p/cburnett/wB.svg", "p/cburnett/wK.svg", "p/cburnett/wN.svg", "p/cburnett/wP.svg", "p/cburnett/wQ.svg", "p/cburnett/wR.svg", "p/chessnut/bB.svg", "p/chessnut/bK.svg", "p/chessnut/bN.svg", "p/chessnut/bP.svg", "p/chessnut/bQ.svg", "p/chessnut/bR.svg", "p/chessnut/wB.svg", "p/chessnut/wK.svg", "p/chessnut/wN.svg", "p/chessnut/wP.svg", "p/chessnut/wQ.svg", "p/chessnut/wR.svg", "p/merida/bB.svg", "p/merida/bK.svg", "p/merida/bN.svg", "p/merida/bP.svg", "p/merida/bQ.svg", "p/merida/bR.svg", "p/merida/wB.svg", "p/merida/wK.svg", "p/merida/wN.svg", "p/merida/wP.svg", "p/merida/wQ.svg", "p/merida/wR.svg", "sf/stockfish-17.1-lite-single-03e3232.js", "sf/stockfish-17.1-lite-single-03e3232.wasm", "touch-icon.png", "u.js", "v17.js", "web.js", "x.js"];
 const isEngine = f => f.startsWith('sf/');
 const fresh = f => new Request(f, { cache: 'reload' });

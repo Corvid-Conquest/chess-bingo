@@ -8,15 +8,17 @@ rm -rf "$site"; mkdir -p "$out" "$site"; cp -r play "$site/play"
 cat >> "$site/play/index.html" <<'JS'
 <script>(async function(){
 var say=function(k,v){return fetch('/log/'+k+'?'+encodeURIComponent(v)).catch(function(){})},wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+// report a stage, then hold it until the screenshot is taken
+var hold=async function(k,v){await say(k,v);for(var i=0;i<120;i++){try{if((await fetch('/done-'+k,{cache:'no-store'})).ok)return}catch(e){return}await wait(1000)}};
 var pick=function(id,i){$(id).previousElementSibling.children[i].onclick()};
 var size=function(){var low=0;document.querySelectorAll('body>*').forEach(function(e){if(getComputedStyle(e).position!='fixed')low=Math.max(low,e.getBoundingClientRect().bottom)});return 'window '+innerWidth+'x'+innerHeight+', lowest item ends at '+Math.round(low)+(low>innerHeight+1?' CUT OFF':'')};
 addEventListener('error',function(e){say('error',e.message)});
-await wait(6000);await say('menu',size());await wait(10000);
-pick('tc',5);pick('bg',1);$('start').onclick();await wait(2500);await say('bingo',size());await wait(10000);
+await wait(6000);await hold('menu',size()+', Home Screen hint '+($('keep')?'shown':'MISSING'));
+pick('tc',5);pick('bg',1);$('start').onclick();await wait(2500);await hold('bingo',size());
 pick('bg',0);$('start').onclick();$('cb').onclick();
 for(var i=0;i<40&&!/Stockfish . depth/.test($('coach').innerText);i++)await wait(500);
-await wait(2000);await say('coach',$('coach').innerText.slice(0,40)+' | '+size());
-var n=0;for(var k of await caches.keys())n+=(await(await caches.open(k)).keys()).length;await say('stored',n+' files');
+await wait(2000);await hold('coach',$('coach').innerText.slice(0,40)+' | '+size());
+var n=0;for(var k of await caches.keys())n+=(await(await caches.open(k)).keys()).length;await hold('stored',n+' files');
 })()</script>
 JS
 python3 -m http.server 8123 --directory "$site" >"$log" 2>&1 & server=$!
@@ -24,7 +26,7 @@ trap 'kill $server 2>/dev/null' EXIT
 fail=0
 stage() { # wait for the page to report a stage, then take a screenshot
   for i in $(seq 90); do
-    if grep -q "/log/$1?" "$log"; then sleep 2; xcrun simctl io booted screenshot "$out/safari-$1.png"; return; fi
+    if grep -q "/log/$1?" "$log"; then sleep 2; xcrun simctl io booted screenshot "$out/safari-$1.png"; touch "$site/done-$1"; return; fi
     sleep 1
   done
   xcrun simctl io booted screenshot "$out/safari-$1-missing.png"; echo "Safari did not reach: $1"; fail=1
@@ -38,6 +40,6 @@ xcrun simctl openurl booted "$url"; sleep 12; xcrun simctl io booted screenshot 
 
 echo "Reported by Safari:"; grep -o '/log/[^ ]*' "$log" | python3 -c 'import sys,urllib.parse;print(urllib.parse.unquote(sys.stdin.read()))'
 grep -q '/log/error' "$log" && fail=1
-grep -q 'CUT%20OFF' "$log" && fail=1
+grep -qE 'CUT%20OFF|hint%20MISSING' "$log" && fail=1
 grep -q '/log/coach?[^ ]*Stockfish' "$log" || fail=1
 exit $fail
