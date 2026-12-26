@@ -1,14 +1,16 @@
 # Third-party parts in Chess Bingo
 
-This lists the work by other people in `ChessBingo-v18.apk` and on the website. It doesn't set out a licence for Chess Bingo itself.
+This lists the work by other people in `ChessBingo-v18.apk`, `ChessBingo-v18.ipa` and on the website. It doesn't set out a licence for Chess Bingo itself.
 
 ## In the app
+
+Both apps contain the same files. The paths below are for Android. On iPhone, `assets/` is `web/`.
 
 ### Stockfish.js 17.1
 
 The chess engine behind the chess bots and chess analysis.
 
-- **Files in the APK:** `assets/sf/stockfish-17.1-lite-single-03e3232.js` and `.wasm`. Both are byte-for-byte the same as in the npm package `stockfish` 17.1.0.
+- **Files:** `assets/sf/stockfish-17.1-lite-single-03e3232.js` and `.wasm`. Both are byte-for-byte the same as in the npm package `stockfish` 17.1.0.
 - **Copyright:** © 2025 Chess.com, LLC. Based on Stockfish, © T. Romstad, M. Costalba, J. Kiiski, G. Linscott and other contributors. See [the full author list](licenses/Stockfish-AUTHORS.txt).
 - **Licence:** GNU General Public License, version 3. [Full text](licenses/GPL-3.0.txt).
 - **Source code:** [Stockfish.js](https://github.com/nmrugg/stockfish.js), [Stockfish](https://github.com/official-stockfish/Stockfish)
@@ -18,7 +20,7 @@ The chess engine behind the chess bots and chess analysis.
 
 Carries moves in online games.
 
-- **File in the APK:** `assets/mqtt.min.js`. It is byte-for-byte the same as in the npm package `mqtt` 5.10.4.
+- **File:** `assets/mqtt.min.js`. It is byte-for-byte the same as in the npm package `mqtt` 5.10.4.
 - **Copyright:** © 2015-2016 MQTT.js contributors, © 2011-2014 Adam Rudd
 - **Licence:** MIT
 - **Source code:** [MQTT.js](https://github.com/mqttjs/MQTT.js)
@@ -34,11 +36,11 @@ The file also contains code from these libraries:
 
 ### Piece sets
 
-| Set in the app | Files in the APK | Author | Licence |
+| Set in the app | Files | Source | Licence |
 | --- | --- | --- | --- |
-| Classic | `assets/p/cburnett/` | Colin M.L. Burnett (Cburnett) | Offered under a choice of GFDL 1.2 or later, CC BY-SA 3.0, 3-clause BSD, or GPL 2 or later, as stated on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg) |
-| Merida | `assets/p/merida/` | Not yet confirmed | Not yet confirmed |
-| Chessnut | `assets/p/chessnut/` | Not yet confirmed | Not yet confirmed |
+| Classic | `assets/p/cburnett/` | Colin M.L. Burnett (Cburnett). From the [Lichess source code](https://github.com/lichess-org/lila) | Offered under a choice of GFDL 1.2 or later, CC BY-SA 3.0, 3-clause BSD, or GPL 2 or later, as stated on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg) |
+| Merida | `assets/p/merida/` | From the [Lichess source code](https://github.com/lichess-org/lila) | See the COPYING file there |
+| Chessnut | `assets/p/chessnut/` | From the [Lichess source code](https://github.com/lichess-org/lila) | See the COPYING file there |
 
 ## On the website
 
