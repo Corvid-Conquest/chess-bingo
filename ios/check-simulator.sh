@@ -20,9 +20,13 @@ sleep 12
 xcrun simctl io "$PHONE" screenshot "$OUT/menu.png"
 xcrun simctl terminate "$PHONE" $ID
 
-# Same app again, with a line that starts a chess game and opens the coach
+# Same app again, with a script that starts a plain chess game with no clock and opens the coach.
+# The coach panel should say "Stockfish", not "Bingo engine".
 cat >> "$APP/web/index.html" <<'JS'
-<script>setTimeout(function(){$('tc').value='0,0';$('bg').value='0';$('start').onclick();$('cb').onclick()},5000)</script>
+<script>setTimeout(function(){
+var pick=function(id,i){$(id).previousElementSibling.children[i].onclick()};
+pick('tc',5);pick('bg',0);$('start').onclick();$('cb').onclick();
+setTimeout(function(){$('coach').scrollIntoView(false)},8000)},5000)</script>
 JS
 codesign -s - --force "$APP"
 xcrun simctl install "$PHONE" "$APP"
